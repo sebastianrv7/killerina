@@ -7,6 +7,7 @@ public class Health : MonoBehaviour
     [SerializeField] private bool isPlayer;
     [SerializeField] private bool isBoss;
     [SerializeField] private GameObject winPanel;
+    [SerializeField] private Animator transitionAnimator;
 
     private int currentHealth;
 
@@ -27,18 +28,20 @@ public class Health : MonoBehaviour
         }
     } 
 
-    private void Die()
+    public void Die()
     {
-        print($"{gameObject.name} ha muerto.");
-        if(isPlayer)
-        {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
-        }
+
+        transitionAnimator.SetBool("Move", true);
+       
 
         if(isBoss)
         {
             winPanel.SetActive(true);
         }
-        Destroy(gameObject);
+        
+        if(!isPlayer)
+        {
+            Destroy(gameObject);
+        }
     }
 }

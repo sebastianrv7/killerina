@@ -41,6 +41,8 @@ public class CharacterAction : MonoBehaviour
     [SerializeField] private InputActionReference dashAction;
     [SerializeField] private InputActionReference attackAction;
 
+    [SerializeField] private Health characterLife;
+
 
     private Rigidbody2D rb;
     private float horizontalInput;
@@ -236,5 +238,13 @@ public class CharacterAction : MonoBehaviour
         animator.SetBool("Dash", isDashing);
         animator.SetBool("AirDash", isDashing);
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Hole"))
+        {
+            characterLife.Die();
+        }
     }
 }

@@ -67,7 +67,7 @@ MonoBehaviour:
     - line: '|   - logo: {fileID: 10404, guid: 0000000000000000f000000000000000,
         type: 0}'
     - line: '|     duration: 2'
-    - line: '|   - logo: {fileID: -625315039471853868, guid: 6d19059784f64af4cb60aaf9a42ff738,
+    - line: '|   - logo: {fileID: 21300000, guid: 86f302748bb9cc2439792b366d677d31,
         type: 3}'
     - line: '|     duration: 2'
     - line: '|   m_VirtualRealitySplashScreen: {instanceID: 0}'
