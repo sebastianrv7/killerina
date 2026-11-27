@@ -43,6 +43,8 @@ public class CharacterAction : MonoBehaviour
 
     [SerializeField] private Health characterLife;
 
+    [SerializeField] private CheckPointController checkPointController;
+
 
     private Rigidbody2D rb;
     private float horizontalInput;
@@ -53,6 +55,11 @@ public class CharacterAction : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         defaultGravity = rb.gravityScale;
+
+        if(CheckpointData.IsActive)
+        {
+            transform.position = CheckpointData.Position;
+        }
     }
 
     private void Update()
