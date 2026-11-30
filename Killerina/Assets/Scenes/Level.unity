@@ -1585,7 +1585,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200063161}
   - component: {fileID: 200063162}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2009,7 +2009,7 @@ Transform:
   m_GameObject: {fileID: 239077658}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 118.21, y: 10.36, z: 0}
+  m_LocalPosition: {x: 107.54, y: 19.11, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2043,7 +2043,7 @@ Rigidbody2D:
   m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &239077661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2057,9 +2057,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   rb: {fileID: 239077660}
-  moveSpeed: 6
-  waitTime: 1.5
-  rayOffset: {x: 0.5, y: 0}
+  currentState: 0
+  idleDuration: 1.5
+  dashSpeed: 8
+  rayOffset: {x: 2.14, y: 0}
   rayLength: 0.8
   wallLayer:
     serializedVersion: 2
@@ -2442,7 +2443,7 @@ GameObject:
   - component: {fileID: 345191285}
   - component: {fileID: 345191287}
   - component: {fileID: 345191286}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2672,7 +2673,7 @@ GameObject:
   - component: {fileID: 407085315}
   - component: {fileID: 407085317}
   - component: {fileID: 407085316}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3001,7 +3002,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &479730491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3627,7 +3628,7 @@ GameObject:
   - component: {fileID: 628262170}
   - component: {fileID: 628262172}
   - component: {fileID: 628262171}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4373,7 +4374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 753802942}
   - component: {fileID: 753802943}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Damage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6416,7 +6417,7 @@ GameObject:
   - component: {fileID: 1094344233}
   - component: {fileID: 1094344235}
   - component: {fileID: 1094344234}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7689,7 +7690,7 @@ GameObject:
   - component: {fileID: 1277242935}
   - component: {fileID: 1277242937}
   - component: {fileID: 1277242936}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8150,7 +8151,7 @@ GameObject:
   - component: {fileID: 1421110274}
   - component: {fileID: 1421110276}
   - component: {fileID: 1421110275}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8549,7 +8550,7 @@ GameObject:
   - component: {fileID: 1534672215}
   - component: {fileID: 1534672217}
   - component: {fileID: 1534672216}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8778,7 +8779,7 @@ GameObject:
   - component: {fileID: 1566726398}
   - component: {fileID: 1566726400}
   - component: {fileID: 1566726399}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Floor (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9077,7 +9078,7 @@ MonoBehaviour:
   groundCheckSize: {x: 0.51, y: 0.1}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 2112
   moveSpeed: 5
   dashSpeed: 12
   isDashing: 0
@@ -13555,7 +13556,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

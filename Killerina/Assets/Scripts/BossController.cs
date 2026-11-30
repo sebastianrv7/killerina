@@ -3,12 +3,22 @@ using System.Collections;
 
 public class BossController : MonoBehaviour
 {
+
+    public enum BossState
+    {
+        Idle,
+        DashAttack
+    }
+
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
 
-    [Header("Movement Settings")]
-    [SerializeField] private float moveSpeed = 6f;
-    [SerializeField] private float waitTime = 1.5f;
+    [Header("State & Idle Settings")]
+    [SerializeField] private BossState currentState = BossState.Idle;
+    [SerializeField] private float idleDuration = 1.5f;
+
+    [Header("Dash Attack Settings")]
+    [SerializeField] private float dashSpeed = 8f;    
 
     [Header("Wall Detection (Raycast)")]
     [SerializeField] private Vector2 rayOffset = new Vector2(0.5f, 0f); // Posición inicial respecto al centro del boss
@@ -19,28 +29,58 @@ public class BossController : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(MovementRoutine());
+        StartCoroutine(BossBrainRoutine());
     }
 
-    IEnumerator MovementRoutine()
+    // Bucle principal que ejecuta el estado actual y pasa al siguiente al terminar
+    IEnumerator BossBrainRoutine()
     {
         while (true)
         {
-            // 1. Fase de espera: frenamos al boss en el eje X
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-            yield return new WaitForSeconds(waitTime);
-
-            // 2. Fase de avance: aplicamos velocidad directa hasta detectar el muro
-            while (!IsTouchingWall())
+            switch (currentState)
             {
-                rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
-                yield return new WaitForFixedUpdate();
-            }
+                case BossState.Idle:
+                    yield return StartCoroutine(IdleState());
+                    break;
 
-            // 3. Al detectar el muro: detenemos el movimiento e invertimos la dirección
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-            direction *= -1;
+                case BossState.DashAttack:
+                    yield return StartCoroutine(DashAttackState());
+                    break;
+            }
         }
+    }
+
+    
+
+    // ESTADO IDLE: Se detiene, espera un tiempo y elige la siguiente acción
+    IEnumerator IdleState()
+    {
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        yield return new WaitForSeconds(idleDuration);
+
+        DecideNextAction();
+    }
+
+    // Lógica de decisión (por ahora solo elige embestir)
+    void DecideNextAction()
+    {
+        // Cuando añadas más ataques, aquí usarás Random.Range o condiciones (ej. distancia al jugador)
+        currentState = BossState.DashAttack;
+    }
+
+    // ACCIÓN 1 (EMBESTIDA): Avanza hasta chocar con un muro y vuelve a Idle
+    IEnumerator DashAttackState()
+    {
+        while (!IsTouchingWall())
+        {
+            rb.linearVelocity = new Vector2(direction * dashSpeed, rb.linearVelocity.y);
+            yield return new WaitForFixedUpdate();
+        }
+
+        // Al chocar con el muro: frena, invierte dirección y regresa a Idle
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        direction *= -1;
+        currentState = BossState.Idle;
     }
 
     // Calcula el punto exacto de origen aplicando el offset según hacia dónde mira el boss

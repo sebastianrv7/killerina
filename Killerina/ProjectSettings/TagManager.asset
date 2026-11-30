@@ -18,8 +18,8 @@ TagManager:
   - EnemyBody
   - EnemyDamage
   - Wall
-  - 
-  - 
+  - Platform
+  - Boss
   - 
   - 
   - 
